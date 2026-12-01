@@ -376,6 +376,12 @@ impl CpalStream {
             }
 
             if out_device.is_none() {
+                if !config.output.fallback {
+                    return Err(StartStreamError::OutputDeviceNotFound(
+                        device_id.to_string(),
+                    ));
+                }
+
                 #[cfg(any(feature = "log", feature = "tracing"))]
                 warn!(
                     "Could not find requested audio output device: {}. Falling back to default device...",
