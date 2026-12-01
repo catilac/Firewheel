@@ -498,6 +498,11 @@ impl FirewheelContext {
         self.sample_rate = stream_info.sample_rate;
         self.sample_rate_recip = stream_info.sample_rate_recip;
 
+        // The previous stream may have ended without `update()` noticing yet.
+        // Reset the graph as `update()` would, so the new schedule doesn't
+        // reuse buffers sized for the old stream's block size.
+        self.graph.deactivate();
+
         let schedule = self.graph.compile(&stream_info)?;
 
         let (drop_tx, drop_rx) = ringbuf::HeapRb::<FirewheelProcessorInner>::new(1).split();
@@ -525,6 +530,12 @@ impl FirewheelContext {
             if processor.poisoned {
                 panic!("The audio thread has panicked!");
             }
+
+            // The processor may have been dropped before it read everything
+            // sent to it, such as the schedule from the previous activation.
+            // Apply those messages now, while the processor still has the
+            // old stream's settings, so they aren't read under the new ones.
+            processor.poll_messages();
 
             processor.new_stream(&stream_info);
 
