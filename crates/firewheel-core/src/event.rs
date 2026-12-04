@@ -351,6 +351,11 @@ param_data_from!(glam_33::Vec2, Vector2D);
 #[cfg(feature = "glam-33")]
 param_data_from!(glam_33::Vec3, Vector3D);
 
+#[cfg(feature = "glam-34")]
+param_data_from!(glam_34::Vec2, Vector2D);
+#[cfg(feature = "glam-34")]
+param_data_from!(glam_34::Vec3, Vector3D);
+
 impl From<()> for ParamData {
     fn from(_value: ()) -> Self {
         Self::None

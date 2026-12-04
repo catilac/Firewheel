@@ -49,6 +49,7 @@ std = [
     "glam-31?/std",
     "glam-32?/std",
     "glam-33?/std",
+    "glam-34?/std",
     "portable-atomic/std",
     "num-traits/std",
     "thiserror/std",
@@ -66,6 +67,7 @@ libm = [
     "glam-31?/nostd-libm",
     "glam-32?/nostd-libm",
     "glam-33?/nostd-libm",
+    "glam-34?/nostd-libm",
 ]
 # Enables scheduling events for audio nodes.
 #
@@ -101,6 +103,8 @@ glam-31 = ["dep:glam-31"]
 glam-32 = ["dep:glam-32"]
 # Enables `glam::Vec2` and `glam::Vec3` parameter derives for glam 0.33.
 glam-33 = ["dep:glam-33"]
+# Enables `glam::Vec2` and `glam::Vec3` parameter derives for glam 0.34.
+glam-34 = ["dep:glam-34"]
 # Enables the `MIDI` event type, using the `wmidi` crate.
 midi_events = ["dep:wmidi"]
 # Enables serde derives for types
@@ -126,6 +130,7 @@ glam-30 = { package = "glam", version = "0.30", default-features = false, option
 glam-31 = { package = "glam", version = "0.31", default-features = false, optional = true }
 glam-32 = { package = "glam", version = "0.32", default-features = false, optional = true }
 glam-33 = { package = "glam", version = "0.33", default-features = false, optional = true }
+glam-34 = { package = "glam", version = "0.34", default-features = false, optional = true }
 # TODO: Remove this once `bevy_platform` exposes the atomic float types from `portable-atomic`.
 portable-atomic = { version = "1", default-features = false, features = [
     "fallback",

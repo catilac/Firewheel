@@ -222,3 +222,31 @@ impl From<Vec3> for glam_33::Vec3 {
         Self::new(value.x, value.y, value.z)
     }
 }
+
+#[cfg(feature = "glam-34")]
+impl From<glam_34::Vec2> for Vec2 {
+    fn from(value: glam_34::Vec2) -> Self {
+        Self::new(value.x, value.y)
+    }
+}
+
+#[cfg(feature = "glam-34")]
+impl From<glam_34::Vec3> for Vec3 {
+    fn from(value: glam_34::Vec3) -> Self {
+        Self::new(value.x, value.y, value.z)
+    }
+}
+
+#[cfg(feature = "glam-34")]
+impl From<Vec2> for glam_34::Vec2 {
+    fn from(value: Vec2) -> Self {
+        Self::new(value.x, value.y)
+    }
+}
+
+#[cfg(feature = "glam-34")]
+impl From<Vec3> for glam_34::Vec3 {
+    fn from(value: Vec3) -> Self {
+        Self::new(value.x, value.y, value.z)
+    }
+}
